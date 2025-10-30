@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Biblioteca Fofa — Blog de Livros</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fffaf6;
+      --card:#ffffff;
+      --accent:#ff9fb1;
+      --muted:#9b9b9b;
+      --shadow:0 8px 24px rgba(99,79,105,0.08);
+      --radius:16px;
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:Poppins,system-ui;
+      background:linear-gradient(180deg,var(--bg) 0%, #fff 60%);
+      color:#222;
+      padding:40px 20px;
+      display:flex;
+      justify-content:center;
+    }
+    .site{width:100%;max-width:var(--max-width);}
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      margin-bottom:28px;
+      flex-wrap:wrap;
+    }
+    .logo{
+      width:72px;height:72px;
+      border-radius:18px;
+      background:linear-gradient(135deg,var(--accent),#ffd7d7);
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:var(--shadow)
+    }
+    .logo h1{font-family:Playfair Display,serif;color:#fff;font-size:20px;margin:0}
+    .brand h2{margin:0;font-family:Playfair Display,serif;font-size:22px}
+    .brand p{margin:2px 0 0 0;color:var(--muted);font-size:14px}
+    .search{
+      background:var(--card);
+      padding:8px 12px;
+      border-radius:999px;
+      box-shadow:var(--shadow);
+      display:flex;
+      align-items:center;
+      gap:8px;
+      border:1px solid rgba(0,0,0,0.03);
+    }
+    .search input{border:0;outline:0;font-size:14px;background:transparent;width:200px}
+    main{display:grid;grid-template-columns:1fr 320px;gap:28px}
+    .posts{display:flex;flex-direction:column;gap:18px}
+    .post-card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:16px;
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+      box-shadow:var(--shadow);
+    }
+    .post-card img{
+      width:120px;height:160px;
+      border-radius:12px;
+      object-fit:cover;
+      flex-shrink:0;
+    }
+    .post-body{flex:1}
+    .post-title{font-size:18px;margin:0 0 6px 0;font-weight:600}
+    .post-excerpt{margin:0;color:var(--muted);font-size:14px}
+    .read-btn{
+      background:var(--accent);
+      color:#fff;
+      padding:8px 12px;
+      border-radius:12px;
+      border:0;
+      cursor:pointer;
+      font-weight:600;
+      margin-top:10px;
+      transition:0.2s;
+    }
+    .read-btn:hover{opacity:0.9;}
+    aside .card{
+      background:var(--card);
+      border-radius:14px;
+      padding:14px;
+      box-shadow:var(--shadow);
+      margin-bottom:18px;
+    }
+    footer{
+      margin-top:32px;
+      text-align:center;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    /* Modal */
+    .modal{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.4);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:999;
+    }
+    .modal.active{display:flex;}
+    .modal-content{
+      background:var(--card);
+      border-radius:var(--radius);
+      max-width:600px;
+      padding:24px;
+      box-shadow:var(--shadow);
+      text-align:left;
+      position:relative;
+      animation:fadeIn 0.3s ease;
+    }
+    .modal h3{margin-bottom:10px;}
+    .modal p{color:#555;line-height:1.6;font-size:15px;}
+    .close-btn{
+      position:absolute;
+      top:12px;
+      right:12px;
+      background:none;
+      border:none;
+      font-size:22px;
+      color:#888;
+      cursor:pointer;
+    }
+    @keyframes fadeIn{
+      from{opacity:0;transform:scale(0.95);}
+      to{opacity:1;transform:scale(1);}
+    }
+
+    @media(max-width:900px){
+      main{grid-template-columns:1fr}
+      .post-card img{width:100px;height:130px}
+      .search input{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="logo"><h1>📚</h1></div>
+        <div class="brand">
+          <h2>Leituras</h2>
+          <p>Resenhas e leituras com carinho ☕📖</p>
+        </div>
+      </div>
+      <div class="search">
+        <input id="searchInput" placeholder="Pesquisar..." aria-label="Pesquisar">
+      </div>
+    </header>
+
+    <main>
+      <section class="posts" id="posts">
+        <!-- Post 1 -->
+        <article class="post-card" data-tags="romance">
+          <img src="imagens/a hora da estrela.png" alt="Capa do livro">
+          <div class="post-body">
+            <h3 class="post-title">A hora da estrela</h3>
+            <p class="post-excerpt">Uma história emocionante que nos faz refletir sobre como temos vivido nossa vida.</p>
+            <button class="read-btn" data-title="A hora da estrela"data-content="'A Hora da Estrela', de Clarice Lispector, narra a história de Macabéa, uma jovem nordestina pobre e ingênua que vive no Rio de Janeiro, contada pelo narrador Rodrigo S. M.. A obra reflete sobre a existência, a identidade e a invisibilidade social da protagonista. Com linguagem introspectiva, Clarice questiona o sentido da vida e o papel do narrador diante da miséria humana.">Ler mais</button>
+          </div>
+        </article>
+
+        <!-- Post 2 -->
+        <article class="post-card" data-tags="Ficção científica">
+          <img src="imagens/amanhecer da colheita.png" alt="Capa do livro">
+          <div class="post-body">
+            <h3 class="post-title">Amanhecer na colheita</h3>
+            <p class="post-excerpt">Um livro maravilhoso que aborda temas complexos e faz o leitor desenvolver senso crítico</p>
+            <button class="read-btn" data-title="Amanhecer na colheita" data-content="'Amanhecer na Colheita' mostra Haymitch Abernathy jovem enfrentando a 50ª edição dos Jogos Vorazes, com o dobro de tributos. A história revela sua luta pela sobrevivência e o início da resistência contra a Capital.">Ler mais</button>
+          </div>
+        </article>
+
+        <!-- Post 3 -->
+        <article class="post-card" data-tags="romance">
+          <img src="imagens/Dom Casmurro.png" alt="Capa do livro">
+          <div class="post-body">
+            <h3 class="post-title">Dom Casmurro</h3>
+            <p class="post-excerpt">Uma história envolvente da literatura brasileira, reconhecida até os dias de hoje</p>
+            <button class="read-btn" data-title="Dom casmurro" data-content="'Dom Casmurro', de Machado de Assis, narra a história de Bentinho, que cresce ao lado de Capitu, sua amiga de infância e grande amor. Já adulto, ele se casa com ela, mas passa a suspeitar de uma traição com seu melhor amigo, Escobar. A obra explora o ciúme, a dúvida e a ambiguidade, sem revelar se Capitu realmente o traiu.">Ler mais</button>
+          </div>
+        </article>
+
+        <article class="post-card" data-tags="fantasia">
+          <img src="imagens/dom quixote.png" alt="Capa do livro">
+          <div class="post-body">
+            <h3 class="post-title">Dom Quixote</h3>
+            <p class="post-excerpt">Uma história engraçada, divertida e linda</p>
+            <button class="read-btn" data-title="Dom quixote" data-content="'Dom Quixote', de Miguel de Cervantes, conta a história de um homem que enlouquece de tanto ler romances de cavalaria e decide tornar-se cavaleiro andante. Acompanhado por seu fiel escudeiro Sancho Pança, ele vive aventuras absurdas movido pela imaginação. A obra mistura humor e crítica social, refletindo sobre a fronteira entre sonho e realidade.">Ler mais</button>
+          </div>
+        </article>
+        <article class="post-card" data-tags="mistério">
+          <img src="imagens/escaravelho do diabo.png" alt="Capa do livro">
+          <div class="post-body">
+            <h3 class="post-title">O escaravelho do diabo</h3>
+            <p class="post-excerpt">trama envolvente, investigação criminal e crime extremamene calculado</p>
+            <button class="read-btn" data-title="o escaravelho do diabo" data-content="'O Escaravelho do Diabo', de Lúcia Machado de Almeida, é um mistério policial em que Alberto investiga a morte do irmão, Hugo, assassinado após receber um escaravelho pelo correio. Outros crimes semelhantes ocorrem, sempre ligados a pessoas ruivas e ao mesmo inseto. A história combina suspense e investigação, revelando um assassino misterioso e inteligente.">Ler mais</button>
+          </div>
+        </article>
+        <article class="post-card" data-tags="fantasia">
+          <img src="imagens/HP prisioneiro de Azkaban.png" alt="Capa do livro">
+          <div class="post-body">
+            <h3 class="post-title">Harry Potter e o prosioneiro de Azkaban</h3>
+            <p class="post-excerpt">Uma história de magia e de amadurecimento</p>
+            <button class="read-btn" data-title="Harry Potter e o prosioneiro de Azkaban" data-content="'Harry Potter e o Prisioneiro de Azkaban', de J.K. Rowling, acompanha Harry em seu terceiro ano em Hogwarts, enquanto o perigoso fugitivo Sirius Black escapa da prisão de Azkaban. Todos acreditam que ele quer matar Harry, mas a verdade revela segredos sobre o passado de seus pais. A trama mistura mistério, amizade e coragem, marcando o amadurecimento da série.">Ler mais</button>
+          </div>
+        </article>
+        <article class="post-card" data-tags="infanto-juvenil">
+          <img src="imagens/na rota do perigo.png" alt="Capa do livro">
+          <div class="post-body">
+            <h3 class="post-title">Na rota do perigo</h3>
+            <p class="post-excerpt">Uma história interessante e divertida de ler</p>
+            <button class="read-btn" data-title="Na rota do perigo" data-content="'Na Rota do Perigo', de Marcos Rey, acompanha Toni, um jovem que foge de casa e se envolve em crimes e perigos em São Paulo. A história mostra suas aventuras, escolhas arriscadas e consequências.">Ler mais</button>
+          </div>
+        </article>
+        <article class="post-card" data-tags="romance">
+          <img src="imagens/peter pan.png" alt="Capa do livro">
+          <div class="post-body">
+            <h3 class="post-title">Peter Pan</h3>
+            <p class="post-excerpt">história linda de magia que relambra a infancia com um ar nostálgico</p>
+            <button class="read-btn" data-title="Peter pan" data-content="'Peter Pan', de J.M. Barrie, conta a história de Peter, um menino que não quer crescer, e sua amizade com Wendy, João e Miguel, que viajam com ele para a Terra do Nunca. Lá, enfrentam o vilão Capitão Gancho e vivem aventuras fantásticas. A obra explora imaginação, infância e a luta entre crescer e permanecer livre.">Ler mais</button>
+          </div>
+        </article>
+        <article class="post-card" data-tags="Aventura">
+          <img src="imagens/robinson crusoe.png" alt="Capa do livro">
+          <div class="post-body">
+            <h3 class="post-title">Peter Pan</h3>
+            <p class="post-excerpt">história interessante de aventura</p>
+            <button class="read-btn" data-title="Peter pan" data-content="'Peter Pan', de J.M. Barrie, conta a história de Peter, um menino que não quer crescer, e sua amizade com Wendy, João e Miguel, que viajam com ele para a Terra do Nunca. Lá, enfrentam o vilão Capitão Gancho e vivem aventuras fantásticas. A obra explora imaginação, infância e a luta entre crescer e permanecer livre.">Ler mais</button>
+          </div>
+        </article>
+        <article class="post-card" data-tags="romance">
+          <img src="imagens/senhora.png" alt="Capa do livro">
+          <div class="post-body">
+            <h3 class="post-title">Senhora</h3>
+            <p class="post-excerpt">Clássico da literatura brasileira, muito bem escrito e a história é bem legal de ler</p>
+            <button class="read-btn" data-title="Peter pan" data-content="'Senhora', de José de Alencar, narra a história de Aurélia Camargo, uma jovem humilde que se torna rica e usa sua fortuna para vingar-se de Fernando, que a desprezou por sua pobreza. Ao longo da trama, o romance aborda amor, ambição e as convenções sociais do século XIX.">Ler mais</button>
+          </div>
+        </article>
+      </section>
+
+      <aside>
+        <div class="card">
+          <h3>Sobre</h3>
+          <p>Bem-vinda! Aqui escrevo resenhas curtas e dicas de leitura. ✨</p>
+        </div>
+        <div class="card">
+          <h3>Tags</h3>
+          <p>Romance • Fantasia • Ficção científica • Mistério • Aventura</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <small>Feito com 💖 — Biblioteca Fofa • 2025</small>
+    </footer>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <button class="close-btn" id="closeBtn">&times;</button>
+      <h3 id="modalTitle"></h3>
+      <p id="modalText"></p>
+    </div>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const posts = document.querySelectorAll('.post-card');
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalText = document.getElementById('modalText');
+    const closeBtn = document.getElementById('closeBtn');
+
+    // Busca
+    searchInput.addEventListener('input', () => {
+      const query = searchInput.value.toLowerCase();
+      posts.forEach(post => {
+        const text = post.innerText.toLowerCase();
+        post.style.display = text.includes(query) ? 'flex' : 'none';
+      });
+    });
+
+    // Modal
+    document.querySelectorAll('.read-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        modalTitle.textContent = btn.dataset.title;
+        modalText.textContent = btn.dataset.content;
+        modal.classList.add('active');
+      });
+    });
+
+    closeBtn.addEventListener('click', () => modal.classList.remove('active'));
+    modal.addEventListener('click', e => {
+      if (e.target === modal) modal.classList.remove('active');
+    });
+  </script>
+</body>
+</html>
